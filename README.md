@@ -1,4 +1,4 @@
-# Pull Request
+# Simple Pull Request
 
 A tiny GitHub Action that commits matching workflow changes to a branch and creates or updates a pull request.
 
