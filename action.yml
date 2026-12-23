@@ -1,0 +1,43 @@
+name: "Simple Pull Request"
+description: "Create or update a pull request from workflow changes"
+
+inputs:
+  repo_token:
+    description: "GitHub token (for example, secrets.GITHUB_TOKEN)"
+    required: true
+  branch:
+    description: "Branch name used for the pull request"
+    required: true
+  base:
+    description: "Base branch for the pull request"
+    required: false
+  title:
+    description: "Pull request title"
+    required: true
+  body:
+    description: "Pull request body"
+    required: false
+    default: ""
+  commit-message:
+    description: "Commit message for changed files"
+    required: true
+  add-paths:
+    description: "Newline-separated paths or glob patterns to include"
+    required: false
+    default: ""
+
+outputs:
+  pull-request-number:
+    description: "The pull request number"
+  pull-request-url:
+    description: "The pull request URL"
+  branch:
+    description: "The pull request branch"
+
+runs:
+  using: "node24"
+  main: "dist/index.js"
+
+branding:
+  icon: "git-pull-request"
+  color: "blue"

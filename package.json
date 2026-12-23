@@ -1,0 +1,20 @@
+{
+  "name": "simple-pull-request",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple GitHub Action to create or update pull requests",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.js -o dist --license licenses.txt",
+    "check": "node --check src/index.js && node --check src/glob.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.1"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.38.3"
+  }
+}
